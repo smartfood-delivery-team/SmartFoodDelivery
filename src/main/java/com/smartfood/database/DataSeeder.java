@@ -12,6 +12,9 @@ import com.smartfood.security.PasswordHasher;
 
 public class DataSeeder {
 
+    /** Delivery zone used by all demo restaurants. */
+    private static final String DEFAULT_ZONE = "Nablus";
+
     private final UserRepository userRepository;
     private final RestaurantRepository restaurantRepository;
     private final PasswordHasher passwordHasher;
@@ -66,7 +69,7 @@ public class DataSeeder {
             Restaurant pizzaHouse = new Restaurant(
                     "Pizza House",
                     true,
-                    "Nablus",
+                    DEFAULT_ZONE,
                     30.0
             );
 
@@ -91,7 +94,7 @@ public class DataSeeder {
             Restaurant burgerStation = new Restaurant(
                     "Burger Station",
                     true,
-                    "Nablus",
+                    DEFAULT_ZONE,
                     20.0
             );
 
@@ -112,7 +115,7 @@ public class DataSeeder {
             Restaurant closedCafe = new Restaurant(
                     "Closed Cafe",
                     false,
-                    "Nablus",
+                    DEFAULT_ZONE,
                     10.0
             );
 

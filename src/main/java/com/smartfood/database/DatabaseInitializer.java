@@ -1,6 +1,7 @@
 package com.smartfood.database;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -222,45 +223,34 @@ public class DatabaseInitializer {
             // ==========================================
 
             // Sprint 3: Assigned driver
-            addColumnIfMissing(
-                    connection,
-                    "orders",
-                    "assigned_driver_id",
+            addColumnIfMissing(connection, "orders", "assigned_driver_id",
                     """
-                    assigned_driver_id TEXT
+                    ALTER TABLE orders
+                    ADD COLUMN assigned_driver_id TEXT
                     REFERENCES drivers(id)
-                    """
-            );
+                    """);
 
             // Sprint 4: Delivery distance
-            addColumnIfMissing(
-                    connection,
-                    "orders",
-                    "delivery_distance_km",
+            addColumnIfMissing(connection, "orders", "delivery_distance_km",
                     """
-                    delivery_distance_km REAL NOT NULL DEFAULT 0
+                    ALTER TABLE orders
+                    ADD COLUMN delivery_distance_km REAL NOT NULL DEFAULT 0
                     CHECK (delivery_distance_km >= 0)
-                    """
-            );
+                    """);
 
             // Sprint 4: Delivery fee
-            addColumnIfMissing(
-                    connection,
-                    "orders",
-                    "delivery_fee",
+            addColumnIfMissing(connection, "orders", "delivery_fee",
                     """
-                    delivery_fee REAL NOT NULL DEFAULT 0
+                    ALTER TABLE orders
+                    ADD COLUMN delivery_fee REAL NOT NULL DEFAULT 0
                     CHECK (delivery_fee >= 0)
-                    """
-            );
+                    """);
 
             // Sprint 4: Pricing strategy
-            addColumnIfMissing(
-                    connection,
-                    "orders",
-                    "pricing_strategy",
+            addColumnIfMissing(connection, "orders", "pricing_strategy",
                     """
-                    pricing_strategy TEXT NOT NULL DEFAULT 'NORMAL'
+                    ALTER TABLE orders
+                    ADD COLUMN pricing_strategy TEXT NOT NULL DEFAULT 'NORMAL'
                     CHECK (
                         pricing_strategy IN (
                             'NORMAL',
@@ -269,26 +259,23 @@ public class DatabaseInitializer {
                             'PROMOTIONAL'
                         )
                     )
-                    """
-            );
+                    """);
 
             // Sprint 5: order/driver polymorphic data
-            addColumnIfMissing(connection,"orders","order_type",
-                    "order_type TEXT NOT NULL DEFAULT 'STANDARD'");
-            addColumnIfMissing(connection,"orders","scheduled_for",
-                    "scheduled_for TEXT");
-            addColumnIfMissing(connection,"drivers","driver_type",
-                    "driver_type TEXT NOT NULL DEFAULT 'GENERAL'");
-            addColumnIfMissing(connection,"drivers","remaining_range_km",
-                    "remaining_range_km REAL NOT NULL DEFAULT 0");
+            addColumnIfMissing(connection, "orders", "order_type",
+                    "ALTER TABLE orders ADD COLUMN order_type TEXT NOT NULL DEFAULT 'STANDARD'");
+            addColumnIfMissing(connection, "orders", "scheduled_for",
+                    "ALTER TABLE orders ADD COLUMN scheduled_for TEXT");
+            addColumnIfMissing(connection, "drivers", "driver_type",
+                    "ALTER TABLE drivers ADD COLUMN driver_type TEXT NOT NULL DEFAULT 'GENERAL'");
+            addColumnIfMissing(connection, "drivers", "remaining_range_km",
+                    "ALTER TABLE drivers ADD COLUMN remaining_range_km REAL NOT NULL DEFAULT 0");
 
             // Sprint 4: Payment status
-            addColumnIfMissing(
-                    connection,
-                    "orders",
-                    "payment_status",
+            addColumnIfMissing(connection, "orders", "payment_status",
                     """
-                    payment_status TEXT NOT NULL DEFAULT 'UNPAID'
+                    ALTER TABLE orders
+                    ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'UNPAID'
                     CHECK (
                         payment_status IN (
                             'UNPAID',
@@ -296,68 +283,71 @@ public class DatabaseInitializer {
                             'FAILED'
                         )
                     )
-                    """
-            );
+                    """);
         }
     }
 
     // =====================================================
-    // HELPER METHOD: ADD COLUMN ONLY IF MISSING
+    // HELPER METHODS
     // =====================================================
 
     /**
-     * Adds a database column if it does not already exist.
+     * Runs an ALTER TABLE statement only if the column does not exist yet.
      *
      * This allows older Sprint 2 and Sprint 3 databases
      * to be upgraded without deleting existing orders.
+     * The SQL is a fixed statement written in this class, so no
+     * user input is ever concatenated into it.
      *
      * @param connection active database connection
-     * @param tableName database table name
+     * @param tableName  table that should contain the column
      * @param columnName column to check
-     * @param columnDefinition SQL definition of the column
+     * @param alterSql   complete ALTER TABLE statement that adds the column
      * @throws SQLException if the database operation fails
      */
     private void addColumnIfMissing(
             Connection connection,
             String tableName,
             String columnName,
-            String columnDefinition
+            String alterSql
     ) throws SQLException {
 
-        boolean columnExists = false;
-
-        String checkSql =
-                "PRAGMA table_info(" + tableName + ")";
-
-        try (
-                Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery(checkSql)
-        ) {
-
-            while (result.next()) {
-
-                if (columnName.equals(
-                        result.getString("name")
-                )) {
-
-                    columnExists = true;
-                    break;
-                }
-            }
+        if (columnExists(connection, tableName, columnName)) {
+            return;
         }
 
-        if (!columnExists) {
+        try (Statement statement = connection.createStatement()) {
+            statement.execute(alterSql);
+        }
+    }
 
-            String alterSql =
-                    "ALTER TABLE " + tableName
-                            + " ADD COLUMN "
-                            + columnDefinition;
+    /**
+     * Checks whether a table already has a column, using a
+     * parameterized query (no string concatenation).
+     *
+     * @param connection active database connection
+     * @param tableName  table to inspect
+     * @param columnName column to look for
+     * @return true if the column exists
+     * @throws SQLException if the database operation fails
+     */
+    private boolean columnExists(
+            Connection connection,
+            String tableName,
+            String columnName
+    ) throws SQLException {
 
-            try (
-                    Statement statement = connection.createStatement()
-            ) {
+        String checkSql =
+                "SELECT 1 FROM pragma_table_info(?) WHERE name = ?";
 
-                statement.execute(alterSql);
+        try (PreparedStatement statement =
+                     connection.prepareStatement(checkSql)) {
+
+            statement.setString(1, tableName);
+            statement.setString(2, columnName);
+
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next();
             }
         }
     }
