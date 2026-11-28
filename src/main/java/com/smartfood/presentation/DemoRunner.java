@@ -7,8 +7,23 @@ import com.smartfood.service.*;
 
 import java.util.List;
 
+/**
+ * Runs a short demo of the main features without user input.
+ */
 public class DemoRunner {
 
+    /**
+     * Creates a demo runner.
+     */
+    public DemoRunner() {
+        // No initialization required.
+    }
+
+    /**
+     * Runs the demo.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
 
         // =====================================
@@ -229,4 +244,4 @@ public class DemoRunner {
             "\nSmartFoodDelivery demo completed successfully!"
         );
     }
-}
+}

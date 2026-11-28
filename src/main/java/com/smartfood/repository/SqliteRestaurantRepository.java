@@ -8,10 +8,18 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Stores restaurants and their menu items in SQLite.
+ */
 public class SqliteRestaurantRepository implements RestaurantRepository {
 
     private final DatabaseManager databaseManager;
 
+    /**
+     * Creates a repository that stores restaurants in SQLite.
+     *
+     * @param databaseManager provides connections to the database
+     */
     public SqliteRestaurantRepository(DatabaseManager databaseManager) {
         this.databaseManager = databaseManager;
     }
@@ -267,4 +275,4 @@ public class SqliteRestaurantRepository implements RestaurantRepository {
             }
         }
     }
-}
+}

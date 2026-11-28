@@ -1,0 +1,7 @@
+com.smartfood.database
+com.smartfood.domain
+com.smartfood.presentation
+com.smartfood.pricing
+com.smartfood.repository
+com.smartfood.security
+com.smartfood.service

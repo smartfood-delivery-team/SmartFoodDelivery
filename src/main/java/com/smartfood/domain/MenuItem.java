@@ -20,15 +20,31 @@ public class MenuItem {
         this.available = available;
     }
 
-    /** @return item name */
+    /**
+     * Returns the item name.
+     *
+     * @return item name
+     */
     public String getName() { return name; }
 
-    /** @return item price */
+    /**
+     * Returns the item price.
+     *
+     * @return item price
+     */
     public double getPrice() { return price; }
 
-    /** @return true if the item is available */
+    /**
+     * Checks whether the item is available.
+     *
+     * @return true if the item is available
+     */
     public boolean isAvailable() { return available; }
 
-    /** @param available new availability */
+    /**
+     * Changes the availability of the item.
+     *
+     * @param available new availability
+     */
     public void setAvailable(boolean available) { this.available = available; }
-}
+}

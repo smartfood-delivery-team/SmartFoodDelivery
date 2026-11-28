@@ -20,14 +20,26 @@ public class User {
         this.role = role;
     }
 
-    /** @return the username */
+    /**
+     * Returns the username.
+     *
+     * @return the username
+     */
     public String getUsername() { return username; }
 
-    /** @return the password */
+    /**
+     * Returns the password.
+     *
+     * @return the password
+     */
     public String getPasswordHash() {
         return passwordHash;
     }
 
-    /** @return the user's role */
+    /**
+     * Returns the user's role.
+     *
+     * @return the user's role
+     */
     public Role getRole() { return role; }
-}
+}

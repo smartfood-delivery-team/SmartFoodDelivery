@@ -25,6 +25,12 @@ public class SqliteDriverRepository implements DriverStore {
     // CONSTRUCTOR
     // =====================================================
 
+    /**
+     * Creates a repository that stores drivers in SQLite.
+     *
+     * @param databaseManager provides connections to the database
+     * @throws IllegalArgumentException if databaseManager is null
+     */
     public SqliteDriverRepository(
             DatabaseManager databaseManager
     ) {
@@ -296,4 +302,4 @@ public class SqliteDriverRepository implements DriverStore {
             case GENERAL -> new Driver(id,name,available,distance,estimatedTime);
         };
     }
-}
+}

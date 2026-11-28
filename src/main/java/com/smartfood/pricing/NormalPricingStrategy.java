@@ -5,8 +5,15 @@ package com.smartfood.pricing;
  */
 public class NormalPricingStrategy implements PricingStrategy {
 
+    /**
+     * Creates a normal pricing strategy.
+     */
+    public NormalPricingStrategy() {
+        // No initialization required.
+    }
+
     @Override
     public double calculatePrice(double basePrice) {
         return basePrice;
     }
-}
+}

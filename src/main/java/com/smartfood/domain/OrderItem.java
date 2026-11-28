@@ -26,18 +26,30 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+    /**
+     * Returns the menu item of this line.
+     *
+     * @return the menu item
+     */
     public MenuItem getMenuItem() {
         return menuItem;
     }
 
+    /**
+     * Returns the ordered quantity.
+     *
+     * @return the quantity
+     */
     public int getQuantity() {
         return quantity;
     }
 
     /**
      * Calculates the subtotal for this order line.
+     *
+     * @return price multiplied by quantity
      */
     public double getSubtotal() {
         return menuItem.getPrice() * quantity;
     }
-}
+}

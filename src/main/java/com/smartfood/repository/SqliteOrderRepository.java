@@ -52,6 +52,12 @@ public class SqliteOrderRepository implements OrderRepository {
     // CONSTRUCTOR
     // =====================================================
 
+    /**
+     * Creates a repository that stores orders in SQLite.
+     *
+     * @param databaseManager provides connections to the database
+     * @throws IllegalArgumentException if databaseManager is null
+     */
     public SqliteOrderRepository(
             DatabaseManager databaseManager
     ) {
@@ -941,4 +947,4 @@ public class SqliteOrderRepository implements OrderRepository {
         };
     }
 
-}
+}

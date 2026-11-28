@@ -10,6 +10,13 @@ import java.util.Map;
 /** In-memory storage for delivery drivers. */
 public class DriverRepository implements DriverStore {
 
+    /**
+     * Creates an empty in-memory driver repository.
+     */
+    public DriverRepository() {
+        // No initialization required.
+    }
+
     private final Map<String, Driver> drivers = new HashMap<>();
 
     /** @param driver the driver to save */
@@ -44,4 +51,4 @@ public class DriverRepository implements DriverStore {
 
         return availableDrivers;
     }
-}
+}

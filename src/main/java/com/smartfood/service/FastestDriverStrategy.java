@@ -9,6 +9,13 @@ import java.util.List;
  */
 public class FastestDriverStrategy implements DriverSelectionStrategy {
 
+    /**
+     * Creates a strategy that picks the fastest driver.
+     */
+    public FastestDriverStrategy() {
+        // No initialization required.
+    }
+
     @Override
     public Driver selectDriver(List<Driver> drivers) {
 
@@ -23,4 +30,4 @@ public class FastestDriverStrategy implements DriverSelectionStrategy {
                 .min(Comparator.comparingInt(Driver::getEstimatedTime))
                 .orElse(null);
     }
-}
+}

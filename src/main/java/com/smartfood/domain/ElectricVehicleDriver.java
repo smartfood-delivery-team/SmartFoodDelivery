@@ -1,6 +1,20 @@
 package com.smartfood.domain;
+/**
+ * Driver with an electric vehicle. Can deliver only if the battery
+ * range covers the round trip plus a 20% safety margin.
+ */
 public class ElectricVehicleDriver extends Driver {
     private final double remainingRangeKm;
+    /**
+     * Creates a new electric vehicle driver.
+     *
+     * @param id unique driver ID
+     * @param name driver name
+     * @param available whether the driver is available
+     * @param distance distance from the restaurant in km
+     * @param eta estimated arrival time in minutes
+     * @param remainingRangeKm remaining battery range in km
+     */
     public ElectricVehicleDriver(String id,String name,boolean available,double distance,int eta,double remainingRangeKm) {
         super(id,name,available,distance,eta);
         if (!Double.isFinite(remainingRangeKm) || remainingRangeKm < 0)

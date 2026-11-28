@@ -5,7 +5,10 @@ package com.smartfood.domain;
  */
 public enum PaymentStatus {
 
+    /** Payment has not been made yet. */
     UNPAID,
+    /** Payment completed successfully. */
     PAID,
+    /** Payment attempt failed. */
     FAILED
-}
+}

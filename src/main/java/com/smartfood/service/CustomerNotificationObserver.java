@@ -11,6 +11,13 @@ import com.smartfood.domain.OrderStatus;
 public class CustomerNotificationObserver implements OrderObserver {
 
     /**
+     * Creates a customer notification observer.
+     */
+    public CustomerNotificationObserver() {
+        // No initialization required.
+    }
+
+    /**
      * Notifies the customer when the order status changes.
      */
     @Override
@@ -63,4 +70,4 @@ public class CustomerNotificationObserver implements OrderObserver {
 
         return order.getCustomer().getUsername();
     }
-}
+}

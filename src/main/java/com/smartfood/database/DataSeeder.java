@@ -10,6 +10,10 @@ import com.smartfood.repository.UserRepository;
 
 import com.smartfood.security.PasswordHasher;
 
+/**
+ * Inserts demo users and restaurants into the repositories
+ * when they are not already present.
+ */
 public class DataSeeder {
 
     /** Delivery zone used by all demo restaurants. */
@@ -19,6 +23,13 @@ public class DataSeeder {
     private final RestaurantRepository restaurantRepository;
     private final PasswordHasher passwordHasher;
 
+    /**
+     * Creates a seeder that writes demo data to the given repositories.
+     *
+     * @param userRepository repository used to store demo users
+     * @param restaurantRepository repository used to store demo restaurants
+     * @param passwordHasher hasher used to encrypt demo passwords
+     */
     public DataSeeder(
             UserRepository userRepository,
             RestaurantRepository restaurantRepository,
@@ -29,6 +40,9 @@ public class DataSeeder {
         this.passwordHasher = passwordHasher;
     }
 
+    /**
+     * Seeds demo users and restaurants if they do not exist yet.
+     */
     public void seed() {
         seedUsers();
         seedRestaurants();
@@ -126,4 +140,4 @@ public class DataSeeder {
             restaurantRepository.save(closedCafe);
         }
     }
-}
+}

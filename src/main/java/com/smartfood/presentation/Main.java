@@ -41,6 +41,18 @@ import com.smartfood.service.PaymentService;
  */
 public class Main {
 
+    /**
+     * Creates the application entry point.
+     */
+    public Main() {
+        // No initialization required.
+    }
+
+    /**
+     * Starts the application.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
 
         try {
@@ -218,4 +230,4 @@ public class Main {
             );
         }
     }
-}
+}

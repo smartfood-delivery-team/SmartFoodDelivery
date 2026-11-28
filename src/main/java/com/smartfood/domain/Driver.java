@@ -50,20 +50,40 @@ public class Driver {
     }
 
     /**
-     * Returns the driver ID.
+     * Returns the vehicle type. Default drivers are general-purpose.
+     *
+     * @return the driver type
      */
-    /** Default drivers are general-purpose for backward compatibility. */
     public DriverType getDriverType() { return DriverType.GENERAL; }
-    /** Return whether the driver can handle this specific order. */
+
+    /**
+     * Checks whether the driver can handle this specific order.
+     *
+     * @param order the order to check
+     * @return true if the driver can deliver the order
+     */
     public boolean canDeliver(Order order) { return order != null; }
-    /** Electric vehicle range, otherwise zero. */
+
+    /**
+     * Returns the remaining battery range. Only electric vehicles have a range.
+     *
+     * @return remaining range in km, or zero for other drivers
+     */
     public double getRemainingRangeKm() { return 0.0; }
+
+    /**
+     * Returns the driver ID.
+     *
+     * @return the driver ID
+     */
     public String getId() {
         return id;
     }
 
     /**
      * Returns the driver name.
+     *
+     * @return the driver name
      */
     public String getName() {
         return name;
@@ -71,6 +91,8 @@ public class Driver {
 
     /**
      * Checks whether the driver is available.
+     *
+     * @return true if the driver is available
      */
     public boolean isAvailable() {
         return available;
@@ -78,6 +100,8 @@ public class Driver {
 
     /**
      * Returns the distance from the restaurant.
+     *
+     * @return distance in km
      */
     public double getDistance() {
         return distance;
@@ -85,6 +109,8 @@ public class Driver {
 
     /**
      * Returns the estimated arrival time.
+     *
+     * @return estimated time in minutes
      */
     public int getEstimatedTime() {
         return estimatedTime;
@@ -112,4 +138,4 @@ public class Driver {
     public void release() {
         available = true;
     }
-}
+}

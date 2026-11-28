@@ -95,32 +95,73 @@ public class Order {
     // Basic Order Information
     // ==========================================
 
+    /**
+     * Returns the order type.
+     *
+     * @return the order type
+     */
     public OrderType getOrderType() { return OrderType.STANDARD; }
 
+    /**
+     * Returns the order ID.
+     *
+     * @return the order ID
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Returns the customer who placed the order.
+     *
+     * @return the customer
+     */
     public User getCustomer() {
         return customer;
     }
 
+    /**
+     * Returns the restaurant of the order.
+     *
+     * @return the restaurant
+     */
     public Restaurant getRestaurant() {
         return restaurant;
     }
 
+    /**
+     * Returns a copy of the ordered items.
+     *
+     * @return list of order items
+     */
     public List<OrderItem> getItems() {
         return new ArrayList<>(items);
     }
 
+    /**
+     * Returns the delivery address.
+     *
+     * @return the delivery address
+     */
     public String getDeliveryAddress() {
         return deliveryAddress;
     }
 
+    /**
+     * Returns the current order status.
+     *
+     * @return the order status
+     */
     public OrderStatus getStatus() {
         return status;
     }
 
+    /**
+     * Changes the order status.
+     *
+     * @param status the new status
+     * @throws IllegalArgumentException if the status is null
+     */
     public void setStatus(OrderStatus status) {
 
         if (status == null) {
@@ -211,10 +252,20 @@ public class Order {
         this.deliveryFee = baseFee + (distanceKm * feePerKm);
     }
 
+    /**
+     * Returns the delivery distance.
+     *
+     * @return distance in km
+     */
     public double getDeliveryDistanceKm() {
         return deliveryDistanceKm;
     }
 
+    /**
+     * Returns the delivery fee.
+     *
+     * @return the delivery fee
+     */
     public double getDeliveryFee() {
         return deliveryFee;
     }
@@ -248,6 +299,11 @@ public class Order {
         this.pricingStrategy = pricingStrategy;
     }
 
+    /**
+     * Returns the pricing strategy of the order.
+     *
+     * @return the pricing strategy
+     */
     public PricingStrategy getPricingStrategy() {
         return pricingStrategy;
     }
@@ -301,6 +357,8 @@ public class Order {
      *
      * Unlike assignDriver(), this method does not change
      * driver availability.
+     *
+     * @param driver the previously assigned driver
      */
     public void restoreAssignedDriver(Driver driver) {
 
@@ -319,4 +377,4 @@ public class Order {
         this.assignedDriver = driver;
     }
 
-}
+}

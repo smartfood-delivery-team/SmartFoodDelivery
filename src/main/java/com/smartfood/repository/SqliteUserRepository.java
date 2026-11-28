@@ -9,10 +9,18 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Stores users in SQLite.
+ */
 public class SqliteUserRepository implements UserRepository {
 
     private final DatabaseManager databaseManager;
 
+    /**
+     * Creates a repository that stores users in SQLite.
+     *
+     * @param databaseManager provides connections to the database
+     */
     public SqliteUserRepository(DatabaseManager databaseManager) {
         this.databaseManager = databaseManager;
     }
@@ -81,4 +89,4 @@ public class SqliteUserRepository implements UserRepository {
 
         return null;
     }
-}
+}

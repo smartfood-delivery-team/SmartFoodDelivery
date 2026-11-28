@@ -11,6 +11,13 @@ import com.smartfood.domain.OrderStatus;
 public class PaymentService {
 
     /**
+     * Creates a payment service.
+     */
+    public PaymentService() {
+        // No initialization required.
+    }
+
+    /**
      * Processes a cash payment for an order.
      *
      * @param order order being paid for
@@ -54,4 +61,4 @@ public class PaymentService {
 
         return PaymentStatus.PAID;
     }
-}
+}

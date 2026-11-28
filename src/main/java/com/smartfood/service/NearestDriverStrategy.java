@@ -9,6 +9,13 @@ import java.util.List;
  */
 public class NearestDriverStrategy implements DriverSelectionStrategy {
 
+    /**
+     * Creates a strategy that picks the nearest driver.
+     */
+    public NearestDriverStrategy() {
+        // No initialization required.
+    }
+
     @Override
     public Driver selectDriver(List<Driver> drivers) {
 
@@ -23,4 +30,4 @@ public class NearestDriverStrategy implements DriverSelectionStrategy {
                 .min(Comparator.comparingDouble(Driver::getDistance))
                 .orElse(null);
     }
-}
+}

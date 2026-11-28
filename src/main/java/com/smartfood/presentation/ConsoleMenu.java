@@ -58,7 +58,13 @@ public class ConsoleMenu {
     // CONSTRUCTORS
     // =====================================================
 
-    // Sprint 1 constructor
+    /**
+     * Creates a menu with Sprint 1 features only (login and restaurants).
+     *
+     * @param authService service used for login
+     * @param restaurantService service used to browse restaurants
+     * @param scanner reads user input
+     */
     public ConsoleMenu(
             AuthService authService,
             RestaurantService restaurantService,
@@ -75,7 +81,14 @@ public class ConsoleMenu {
         );
     }
 
-    // Sprint 2 constructor
+    /**
+     * Creates a menu with Sprint 1 and 2 features (adds orders).
+     *
+     * @param authService service used for login
+     * @param restaurantService service used to browse restaurants
+     * @param orderService service used to place and cancel orders
+     * @param scanner reads user input
+     */
     public ConsoleMenu(
             AuthService authService,
             RestaurantService restaurantService,
@@ -93,7 +106,16 @@ public class ConsoleMenu {
         );
     }
 
-    // Sprint 3 constructor
+    /**
+     * Creates a menu with Sprint 1 to 3 features (adds drivers).
+     *
+     * @param authService service used for login
+     * @param restaurantService service used to browse restaurants
+     * @param orderService service used to place and cancel orders
+     * @param driverService service used to assign drivers
+     * @param orderRepository repository used to list orders
+     * @param scanner reads user input
+     */
     public ConsoleMenu(
             AuthService authService,
             RestaurantService restaurantService,
@@ -113,7 +135,17 @@ public class ConsoleMenu {
         );
     }
 
-    // Sprint 4 constructor
+    /**
+     * Creates a menu with all features (adds pricing and payments).
+     *
+     * @param authService service used for login
+     * @param restaurantService service used to browse restaurants
+     * @param orderService service used to place and cancel orders
+     * @param driverService service used to assign drivers
+     * @param orderRepository repository used to list orders
+     * @param paymentService service used to process payments
+     * @param scanner reads user input
+     */
     public ConsoleMenu(
             AuthService authService,
             RestaurantService restaurantService,
@@ -139,6 +171,9 @@ public class ConsoleMenu {
     // APPLICATION START
     // =====================================================
 
+    /**
+     * Starts the menu loop and keeps running until the user exits.
+     */
     public void start() {
 
         while (running) {
@@ -1636,4 +1671,4 @@ public class ConsoleMenu {
 
         return scanner.nextLine().trim();
     }
-}
+}

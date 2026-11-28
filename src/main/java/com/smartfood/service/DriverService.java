@@ -23,10 +23,12 @@ public class DriverService {
 
     private final OrderNotificationService notificationService;
 
-    // =====================================================
-    // CONSTRUCTOR 1 - WITHOUT NOTIFICATION SERVICE
-    // =====================================================
-
+    /**
+     * Creates a driver service with a default notification service.
+     *
+     * @param driverRepository storage for drivers
+     * @param selectionStrategy strategy used to choose a driver
+     */
     public DriverService(
             DriverStore driverRepository,
             DriverSelectionStrategy selectionStrategy
@@ -38,10 +40,14 @@ public class DriverService {
         );
     }
 
-    // =====================================================
-    // CONSTRUCTOR 2 - WITH NOTIFICATION SERVICE
-    // =====================================================
-
+    /**
+     * Creates a driver service with the given notification service.
+     *
+     * @param driverRepository storage for drivers
+     * @param selectionStrategy strategy used to choose a driver
+     * @param notificationService service used to notify observers
+     * @throws IllegalArgumentException if any argument is null
+     */
     public DriverService(
             DriverStore driverRepository,
             DriverSelectionStrategy selectionStrategy,
@@ -75,6 +81,11 @@ public class DriverService {
     // CHANGE DRIVER SELECTION STRATEGY
     // =====================================================
 
+    /**
+     * Changes the driver selection strategy at runtime.
+     *
+     * @param selectionStrategy the new strategy
+     */
     public void setSelectionStrategy(
             DriverSelectionStrategy selectionStrategy
     ) {
@@ -92,6 +103,11 @@ public class DriverService {
     // REGISTER OBSERVER
     // =====================================================
 
+    /**
+     * Registers an observer that is notified when a driver is assigned.
+     *
+     * @param observer the observer to add
+     */
     public void addObserver(OrderObserver observer) {
 
         notificationService.addObserver(observer);
@@ -101,6 +117,12 @@ public class DriverService {
     // ASSIGN DRIVER TO ORDER
     // =====================================================
 
+    /**
+     * Chooses a suitable available driver for the order and assigns them.
+     *
+     * @param order the order that needs a driver
+     * @return the assigned driver
+     */
     public Driver assignDriver(Order order) {
 
         // Step 1: Validate order
@@ -177,6 +199,11 @@ public class DriverService {
     // RELEASE DRIVER
     // =====================================================
 
+    /**
+     * Makes the driver of the order available again.
+     *
+     * @param order the order whose driver is released
+     */
     public void releaseDriver(Order order) {
 
         // Step 1: Validate order
@@ -219,4 +246,4 @@ public class DriverService {
 
         return driverRepository.findAvailableDrivers();
     }
-}
+}

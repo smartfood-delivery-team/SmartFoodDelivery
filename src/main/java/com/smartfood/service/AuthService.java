@@ -12,6 +12,12 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
 
+    /**
+     * Creates an authentication service.
+     *
+     * @param userRepository repository used to find users
+     * @param passwordHasher hasher used to check passwords
+     */
     public AuthService(UserRepository userRepository,
                        PasswordHasher passwordHasher) {
 
@@ -47,4 +53,4 @@ public class AuthService {
 
         return user;
     }
-}
+}

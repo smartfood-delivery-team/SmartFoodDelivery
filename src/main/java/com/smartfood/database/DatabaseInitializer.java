@@ -20,10 +20,20 @@ public class DatabaseInitializer {
 
     private final DatabaseManager databaseManager;
 
+    /**
+     * Creates an initializer that uses the given database manager.
+     *
+     * @param databaseManager provides connections to the database
+     */
     public DatabaseInitializer(DatabaseManager databaseManager) {
         this.databaseManager = databaseManager;
     }
 
+    /**
+     * Creates all missing tables and columns without deleting existing data.
+     *
+     * @throws SQLException if a database error occurs
+     */
     public void initialize() throws SQLException {
 
         // ==========================================
@@ -351,4 +361,4 @@ public class DatabaseInitializer {
             }
         }
     }
-}
+}

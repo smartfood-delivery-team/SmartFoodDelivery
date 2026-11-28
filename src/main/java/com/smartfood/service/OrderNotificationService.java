@@ -13,6 +13,13 @@ import java.util.List;
  */
 public class OrderNotificationService {
 
+    /**
+     * Creates a notification service with no observers.
+     */
+    public OrderNotificationService() {
+        // No initialization required.
+    }
+
     private final List<OrderObserver> observers = new ArrayList<>();
 
     /**
@@ -80,4 +87,4 @@ public class OrderNotificationService {
             observer.onDriverAssigned(order, driver);
         }
     }
-}
+}

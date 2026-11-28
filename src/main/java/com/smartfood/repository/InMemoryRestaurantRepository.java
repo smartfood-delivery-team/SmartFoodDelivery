@@ -6,6 +6,13 @@ import java.util.List;
 
 /** In-memory storage for restaurants. */
 public class InMemoryRestaurantRepository implements RestaurantRepository{
+
+    /**
+     * Creates an empty in-memory restaurant repository.
+     */
+    public InMemoryRestaurantRepository() {
+        // No initialization required.
+    }
     private final List<Restaurant> restaurants = new ArrayList<>();
 
     /** @param r restaurant to save */
@@ -27,4 +34,4 @@ public class InMemoryRestaurantRepository implements RestaurantRepository{
         }
         return null;
     }
-}
+}

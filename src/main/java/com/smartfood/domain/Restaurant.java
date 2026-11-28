@@ -37,24 +37,52 @@ public class Restaurant {
         this.minimumOrder = minimumOrder;
     }
 
-    /** @return restaurant name */
+    /**
+     * Returns the restaurant name.
+     *
+     * @return restaurant name
+     */
     public String getName() { return name; }
 
-    /** @return true if open */
+    /**
+     * Checks whether open.
+     *
+     * @return true if open
+     */
     public boolean isOpen() { return open; }
 
-    /** @param open new open status */
+    /**
+     * Opens or closes the restaurant.
+     *
+     * @param open new open status
+     */
     public void setOpen(boolean open) { this.open = open; }
 
-    /** @return the delivery zone */
+    /**
+     * Returns the delivery zone.
+     *
+     * @return the delivery zone
+     */
     public String getDeliveryZone() { return deliveryZone; }
 
-    /** @return the minimum order value */
+    /**
+     * Returns the minimum order value.
+     *
+     * @return the minimum order value
+     */
     public double getMinimumOrder() { return minimumOrder; }
 
-    /** @return the full menu (including unavailable items) */
+    /**
+     * Returns the full menu (including unavailable items).
+     *
+     * @return the full menu (including unavailable items)
+     */
     public List<MenuItem> getMenu() { return menu; }
 
-    /** @param item item to add to the menu */
+    /**
+     * Adds an item to the menu.
+     *
+     * @param item item to add to the menu
+     */
     public void addMenuItem(MenuItem item) { menu.add(item); }
-}
+}

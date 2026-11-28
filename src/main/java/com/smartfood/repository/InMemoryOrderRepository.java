@@ -14,6 +14,13 @@ import java.util.Map;
  */
 public class InMemoryOrderRepository implements OrderRepository {
 
+    /**
+     * Creates an empty in-memory order repository.
+     */
+    public InMemoryOrderRepository() {
+        // No initialization required.
+    }
+
     private final Map<String, Order> orders = new HashMap<>();
 
     @Override
@@ -37,4 +44,4 @@ public class InMemoryOrderRepository implements OrderRepository {
     public List<Order> findAll() {
         return new ArrayList<>(orders.values());
     }
-}
+}

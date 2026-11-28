@@ -30,6 +30,8 @@ public class OrderService {
 
     /**
      * Creates an OrderService with default notification support.
+     *
+     * @param repository storage for orders
      */
     public OrderService(OrderRepository repository) {
         this(repository, new OrderNotificationService());
@@ -37,6 +39,9 @@ public class OrderService {
 
     /**
      * Creates an OrderService with an injected notification service.
+     *
+     * @param repository storage for orders
+     * @param notificationService service used to notify observers
      */
     public OrderService(
             OrderRepository repository,
@@ -57,10 +62,20 @@ public class OrderService {
     // OBSERVER MANAGEMENT
     // ==========================================
 
+    /**
+     * Registers an observer for order status changes.
+     *
+     * @param observer the observer to add
+     */
     public void addObserver(OrderObserver observer) {
         notificationService.addObserver(observer);
     }
 
+    /**
+     * Removes a registered observer.
+     *
+     * @param observer the observer to remove
+     */
     public void removeObserver(OrderObserver observer) {
         notificationService.removeObserver(observer);
     }
@@ -70,8 +85,13 @@ public class OrderService {
     // ==========================================
 
     /**
-     * Places a new order after validating its details.
+     * Places a new standard order after validating its details.
      *
+     * @param customer customer placing the order
+     * @param restaurant restaurant to order from
+     * @param items ordered items
+     * @param deliveryAddress delivery address
+     * @param customerZone zone of the customer
      * @return newly created order with PENDING status
      */
     public Order placeOrder(
@@ -84,6 +104,18 @@ public class OrderService {
         return placeOrder(customer,restaurant,items,deliveryAddress,customerZone,OrderType.STANDARD,null);
     }
 
+    /**
+     * Places a new order of the given type after validating its details.
+     *
+     * @param customer customer placing the order
+     * @param restaurant restaurant to order from
+     * @param items ordered items
+     * @param deliveryAddress delivery address
+     * @param customerZone zone of the customer
+     * @param type order type
+     * @param schedule delivery time for scheduled orders, otherwise null
+     * @return newly created order with PENDING status
+     */
     public Order placeOrder(User customer,Restaurant restaurant,List<OrderItem> items,
                             String deliveryAddress,String customerZone,OrderType type,LocalDateTime schedule) {
         if (type == null) throw new IllegalArgumentException("Order type required");
@@ -215,6 +247,9 @@ public class OrderService {
      *
      * The existing project policy allows cancellation
      * while the order is PENDING or CONFIRMED.
+     *
+     * @param orderId ID of the order to cancel
+     * @return the cancelled order
      */
     public Order cancelOrder(String orderId) {
 
@@ -254,6 +289,10 @@ public class OrderService {
 
     /**
      * Updates an order status if the transition is valid.
+     *
+     * @param orderId ID of the order
+     * @param newStatus the new status
+     * @return the updated order
      */
     public Order updateOrderStatus(
             String orderId,
@@ -344,6 +383,9 @@ public class OrderService {
 
     /**
      * Finds an order by its ID.
+     *
+     * @param orderId the order ID
+     * @return the order, or null if not found
      */
     public Order findOrderById(String orderId) {
         return repository.findById(orderId);
@@ -351,8 +393,10 @@ public class OrderService {
 
     /**
      * Returns all stored orders.
+     *
+     * @return list of all orders
      */
     public List<Order> findAllOrders() {
         return repository.findAll();
     }
-}
+}
