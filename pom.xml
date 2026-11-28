@@ -1,21 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>com.smartfood</groupId>
     <artifactId>SmartFoodDel</artifactId>
     <version>1.0-SNAPSHOT</version>
-
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <byte-buddy.version>1.18.15</byte-buddy.version>
+        <!--  SonarQube Cloud  -->
+        <sonar.organization>smartfood-delivery-team</sonar.organization>
+        <sonar.projectKey>smartfood-delivery-team_SmartFoodDelivery</sonar.projectKey>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <!--  Default JaCoCo data file (works on GitHub Actions and any machine)  -->
+        <jacoco.exec.path>${project.build.directory}/jacoco.exec</jacoco.exec.path>
     </properties>
-
+    <!--
+            Local machine only: if the folder C:/jacoco-data exists, JaCoCo writes
+            its data there (needed because the Windows user name contains Arabic letters).
+            On GitHub Actions this folder does not exist, so the default above is used.
+         -->
+    <profiles>
+        <profile>
+            <id>local-jacoco-path</id>
+            <activation>
+                <file>
+                    <exists>C:/jacoco-data</exists>
+                </file>
+            </activation>
+            <properties>
+                <jacoco.exec.path>C:/jacoco-data/jacoco.exec</jacoco.exec.path>
+            </properties>
+        </profile>
+    </profiles>
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -29,73 +45,63 @@
                 <version>${byte-buddy.version}</version>
             </dependency>
         </dependencies>
-
     </dependencyManagement>
-
     <dependencies>
-
-        <!-- JUnit 5 -->
+        <!--  JUnit 5  -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Mockito -->
+        <!--  Mockito  -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
             <version>5.20.0</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- SQLite Database Driver -->
+        <!--  SQLite Database Driver  -->
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.53.4.0</version>
         </dependency>
-        <!-- Password Hashing -->
+        <!--  Password Hashing  -->
         <dependency>
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>0.4</version>
         </dependency>
     </dependencies>
-
     <build>
         <plugins>
-
-            <!-- Maven Surefire Plugin -->
+            <!--  Maven Surefire Plugin  -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
                 <configuration>
-                    <argLine>@{argLine} -Dnet.bytebuddy.experimental=true -XX:+EnableDynamicAgentLoading</argLine>
+                    <argLine>@{argLine} -XX:+IgnoreUnrecognizedVMOptions -Dnet.bytebuddy.experimental=true -XX:+EnableDynamicAgentLoading</argLine>
                 </configuration>
             </plugin>
-
-            <!-- JaCoCo Code Coverage -->
+            <!--  JaCoCo Code Coverage  -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.15</version>
                 <configuration>
-                    <destFile>C:/jacoco-data/jacoco.exec</destFile>
-                    <dataFile>C:/jacoco-data/jacoco.exec</dataFile>
+                    <destFile>${jacoco.exec.path}</destFile>
+                    <dataFile>${jacoco.exec.path}</dataFile>
                 </configuration>
                 <executions>
-
-                    <!-- Collect coverage data -->
+                    <!--  Collect coverage data  -->
                     <execution>
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
-
-                    <!-- Generate coverage report -->
+                    <!--  Generate coverage report (HTML + XML for SonarQube)  -->
                     <execution>
                         <id>report</id>
                         <phase>test</phase>
@@ -103,12 +109,8 @@
                             <goal>report</goal>
                         </goals>
                     </execution>
-
                 </executions>
             </plugin>
-
         </plugins>
     </build>
-
-
 </project>
