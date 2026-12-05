@@ -143,6 +143,76 @@ public class OrderService {
         }
 
         // Step 3: Validate order items
+        validateItems(items);
+
+        // Step 4: Validate delivery address
+        validateDelivery(restaurant, deliveryAddress, customerZone);
+
+        // Step 6: Calculate the total
+        validateOrderTotal(restaurant, items);
+
+        // Step 8: Generate a unique order ID
+        String orderId = "ORD-" + UUID.randomUUID();
+
+        // Step 9: Create the order
+        Order order = switch (type) {
+            case STANDARD -> new StandardOrder(orderId,customer,restaurant,items,deliveryAddress);
+            case EXPRESS -> new ExpressOrder(orderId,customer,restaurant,items,deliveryAddress);
+            case SCHEDULED -> new ScheduledOrder(orderId,customer,restaurant,items,deliveryAddress,schedule);
+        };
+
+        // Step 10: Persist the order
+        repository.save(order);
+
+        return order;
+    }
+
+    private static void validateOrderTotal(Restaurant restaurant, List<OrderItem> items) {
+        double total = 0.0;
+
+        for (OrderItem item : items) {
+            total += item.getSubtotal();
+        }
+
+        if (!Double.isFinite(total)) {
+            throw new IllegalArgumentException(
+                    "Invalid order total"
+            );
+        }
+
+        // Step 7: Enforce minimum order policy
+        if (total < restaurant.getMinimumOrder()) {
+            throw new IllegalArgumentException(
+                    "Order is below the minimum order value"
+            );
+        }
+    }
+
+    private static void validateDelivery(Restaurant restaurant, String deliveryAddress, String customerZone) {
+        if (deliveryAddress == null
+                || deliveryAddress.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Invalid delivery address"
+            );
+        }
+
+        // Step 5: Validate delivery zone
+        String zone = restaurant.getDeliveryZone();
+
+        if (zone != null && !zone.isBlank()) {
+
+            if (customerZone == null
+                    || !zone.equalsIgnoreCase(customerZone.trim())) {
+
+                throw new IllegalArgumentException(
+                        "Address is outside the delivery zone"
+                );
+            }
+        }
+    }
+
+    private static void validateItems(List<OrderItem> items) {
         if (items == null || items.isEmpty()) {
             throw new IllegalArgumentException(
                     "Order must contain at least one item"
@@ -178,64 +248,6 @@ public class OrderService {
                 );
             }
         }
-
-        // Step 4: Validate delivery address
-        if (deliveryAddress == null
-                || deliveryAddress.isBlank()) {
-
-            throw new IllegalArgumentException(
-                    "Invalid delivery address"
-            );
-        }
-
-        // Step 5: Validate delivery zone
-        String zone = restaurant.getDeliveryZone();
-
-        if (zone != null && !zone.isBlank()) {
-
-            if (customerZone == null
-                    || !zone.equalsIgnoreCase(customerZone.trim())) {
-
-                throw new IllegalArgumentException(
-                        "Address is outside the delivery zone"
-                );
-            }
-        }
-
-        // Step 6: Calculate the total
-        double total = 0.0;
-
-        for (OrderItem item : items) {
-            total += item.getSubtotal();
-        }
-
-        if (!Double.isFinite(total)) {
-            throw new IllegalArgumentException(
-                    "Invalid order total"
-            );
-        }
-
-        // Step 7: Enforce minimum order policy
-        if (total < restaurant.getMinimumOrder()) {
-            throw new IllegalArgumentException(
-                    "Order is below the minimum order value"
-            );
-        }
-
-        // Step 8: Generate a unique order ID
-        String orderId = "ORD-" + UUID.randomUUID();
-
-        // Step 9: Create the order
-        Order order = switch (type) {
-            case STANDARD -> new StandardOrder(orderId,customer,restaurant,items,deliveryAddress);
-            case EXPRESS -> new ExpressOrder(orderId,customer,restaurant,items,deliveryAddress);
-            case SCHEDULED -> new ScheduledOrder(orderId,customer,restaurant,items,deliveryAddress,schedule);
-        };
-
-        // Step 10: Persist the order
-        repository.save(order);
-
-        return order;
     }
 
     // ==========================================
@@ -399,4 +411,4 @@ public class OrderService {
     public List<Order> findAllOrders() {
         return repository.findAll();
     }
-}
+}
